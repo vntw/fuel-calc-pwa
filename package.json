@@ -6,7 +6,7 @@
   "packageManager": "pnpm@11.15.1",
   "dependencies": {
     "joi": "18.2.9",
-    "preact": "10.29.7"
+    "preact": "10.29.8"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
