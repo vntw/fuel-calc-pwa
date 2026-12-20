@@ -1,0 +1,9 @@
+{
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "minor-deps",
+      "automerge": true
+    }
+  ]
+}
