@@ -44,7 +44,7 @@ export function Presets({ onPopulate }: Props) {
   const renderValue = (label: string, value: ComponentChildren) => (
     <div class="inline-flex flex-row rounded-md bg-gray-700">
       <span class="px-2 py-1 uppercase">{label}</span>
-      <span class="bg-opacity-75 bg-red-900 px-2 py-1 font-bold">{value}</span>
+      <span class="bg-red-900/75 px-2 py-1 font-bold">{value}</span>
     </div>
   );
 
@@ -64,7 +64,7 @@ export function Presets({ onPopulate }: Props) {
                 Use
               </button>
               <button
-                class="btn btn-small bg-opacity-50 flex items-center justify-center rounded-none"
+                class="btn btn-small flex items-center justify-center rounded-none bg-red-900/50"
                 onClick={deletePreset(i)}
               >
                 <SvgIcon

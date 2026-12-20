@@ -1,3 +1,4 @@
+import type { TargetedEvent } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { padZero } from '../util';
 
@@ -60,7 +61,7 @@ export function NumberInput({
 
   const onInput = ({
     currentTarget,
-  }: JSX.TargetedEvent<HTMLInputElement, Event>) => {
+  }: TargetedEvent<HTMLInputElement, Event>) => {
     handleValueChange(currentTarget.value);
   };
 
@@ -101,13 +102,13 @@ export function NumberInput({
         name={name}
         class={`${
           isDecimal ? 'w-40' : 'w-32'
-        } rounded-md border-2 border-red-700 border-opacity-25 bg-transparent px-4 py-2 text-4xl`}
+        } rounded-md border-2 border-red-700/25 bg-transparent px-4 py-2 text-4xl`}
         value={value.display}
         onInput={onInput}
         onBlur={onBlur}
         onKeyPress={onKeyPress}
       />
-      <div class="absolute right-[2px] top-0 bottom-0 grid grid-flow-row gap-[1px] py-[2px]">
+      <div class="absolute right-[2px] top-0 bottom-0 grid grid-flow-row gap-px py-[2px]">
         <button class="rounded-tr-sm bg-red-900 px-4" onClick={onInc}>
           +
         </button>
