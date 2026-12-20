@@ -1,21 +1,31 @@
-@tailwind base;
-@tailwind components;
+@import 'tailwindcss';
 
-@layer components {
-  .btn {
-    @apply inline-block rounded-xl bg-red-900 px-8 py-4 text-center font-bold;
-    @apply hover:bg-red-800;
-    @apply focus:outline focus:outline-3 focus:outline-offset-4 focus:outline-red-900;
-  }
-  .btn-wide {
-    @apply block w-full;
-  }
-  .btn-small {
-    @apply px-8 py-2;
-  }
-  .btn-icon {
-    @apply px-4 py-2 leading-none;
-  }
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
 }
 
-@tailwind utilities;
+@theme {
+  --border-width-1: 1px;
+  --border-width-3: 3px;
+  --outline-width-3: 3px;
+  --color-bg: #111;
+}
+
+@utility btn {
+  @apply inline-block rounded-xl bg-red-900 px-8 py-4 text-center font-bold;
+  @apply hover:bg-red-800;
+  @apply focus:outline-solid focus:outline-3 focus:outline-offset-4 focus:outline-red-900;
+}
+
+@utility btn-wide {
+  @apply block w-full;
+}
+
+@utility btn-small {
+  @apply px-8 py-2;
+}
+
+@utility btn-icon {
+  @apply px-4 py-2 leading-none;
+}

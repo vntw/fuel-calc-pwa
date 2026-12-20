@@ -1,3 +1,4 @@
+import type { TargetedEvent } from 'preact';
 import { useEffect } from 'preact/hooks';
 import { clamp } from '../util';
 
@@ -18,7 +19,7 @@ type Props = {
 
 const renderScaleLabel = (pos: number, label: string) => (
   <span
-    className="absolute top-0 -translate-x-1/2 after:absolute after:-top-1 after:left-1/2 after:inline-block after:h-[6px] after:w-[1px] after:bg-white/50 after:content-['']"
+    className="absolute top-0 -translate-x-1/2 after:absolute after:-top-1 after:left-1/2 after:inline-block after:h-[6px] after:w-px after:bg-white/50 after:content-['']"
     style={{
       left: `${pos}%`,
     }}
@@ -40,7 +41,7 @@ export function RangeInput({
 }: Props) {
   const handleValueChange = ({
     currentTarget,
-  }: JSX.TargetedEvent<HTMLInputElement, Event>) => {
+  }: TargetedEvent<HTMLInputElement, Event>) => {
     onChange(clamp(currentTarget.valueAsNumber, min, max));
   };
 
@@ -81,7 +82,7 @@ export function RangeInput({
           min={min}
           max={max}
           step={step}
-          class={`block h-[12px] w-full appearance-none bg-gradient-to-r from-[#991b1b] to-[red] bg-no-repeat transition-[background-size]`}
+          class={`block h-[12px] w-full appearance-none bg-linear-to-r from-[#991b1b] to-[red] bg-no-repeat transition-[background-size]`}
           style={{
             backgroundSize: `${((value / max) * 100).toFixed(0)}% 100%`,
           }}
